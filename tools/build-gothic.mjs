@@ -5,7 +5,7 @@
 // Run: node tools/build-gothic.mjs
 import fs from 'node:fs'
 import path from 'node:path'
-import { uri, legacyVars, cdsVars, DARK, BOT, modes, surfaceClasses, fontRules, messageRules, composerBand, bubbleVars, fontFace } from './lib/claude.mjs'
+import { uri, legacyVars, cdsVars, DARK, BOT, modes, surfaceClasses, fontRules, messageRules, composerBand, CHAT_INPUT, CODE_INPUT, bubbleVars, fontFace } from './lib/claude.mjs'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const DIR = ROOT + '/themes/nocturne-gothic/'
@@ -258,8 +258,26 @@ ${messageRules('noct', { userPad: '18px 22px 15px', botPad: '22px 24px 16px', us
     border-left: 2px solid ${C.crimson} !important;
   }
 
-  /* ---------- The band under the message box: SITE SELECTORS ---------- */
-${composerBand(C.page)}
+  /* ---------- claude.ai/code: no frame without text: SITE SELECTORS ----------
+     There every step of a reply is its own message: tool rows ("Ran 6 commands") keep a fine
+     line, and a step with nothing in it yet draws nothing. */
+  :is(${BOT}):not(:has(p, li, pre, table, blockquote, h1, h2, h3, h4, h5, h6)) {
+    border: 0 !important;
+    border-image: none !important;
+    border-left: 1px solid rgb(255 255 255 / 0.28) !important;
+    padding: 0 0 0 14px !important;
+    filter: none !important;
+    background: none !important;
+  }
+  :is(${BOT}):not(:has(p, li, pre, table, blockquote, h1, h2, h3, h4, h5, h6)):not(:has(button, a, svg, img, [role="button"])) {
+    border-left: 0 !important;
+  }
+
+  /* ---------- The band under the message box (chat and claude.ai/code): SITE SELECTORS ---------- */
+${composerBand(C.page, CHAT_INPUT + ', ' + CODE_INPUT)}
+  fieldset[data-perf-region="composer"] {
+    background: linear-gradient(to bottom, transparent, ${C.page} 22px) !important;
+  }
 
   /* ---------- Sharper corners ---------- */
   .rounded-lg { border-radius: 4px !important; }
