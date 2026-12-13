@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Pastel Theme for Claude
 @namespace    github.com/lochcompile/claude-atelier-mods
-@version      1.0.1
+@version      1.1.0
 @description  Kawaii keyboard theme for claude.ai: pink gingham, polka dots, messages as stitched keys, a bunny, a kitten, hearts, stars and a rounded font.
 @author       lochcompile
 @homepageURL  https://github.com/lochcompile/claude-atelier-mods
@@ -48,7 +48,7 @@
 
   /* ---------- Palette: SITE SELECTORS (claude.ai color variables) ---------- */
 
-  html {
+  :root, :root * {
     --bg-000: 330.0 100.0% 99.2% !important;
     --bg-100: 336.0 78.9% 96.3% / 0.62 !important;
     --bg-200: 334.3 72.4% 94.3% / 0.8 !important;
@@ -95,7 +95,7 @@
     color-scheme: light;
   }
 
-  html[data-mode="dark"], html.dark, [data-mode="dark"] {
+  :root:is([data-mode="dark"], [data-theme="dark"], .dark, [data-color-mode="dark"], :has(> body:is(.dark, [data-mode="dark"], [data-theme="dark"]))), :root:is([data-mode="dark"], [data-theme="dark"], .dark, [data-color-mode="dark"], :has(> body:is(.dark, [data-mode="dark"], [data-theme="dark"]))) * {
     --bg-000: 288.0 20.8% 18.8% !important;
     --bg-100: 290.0 23.1% 10.2% / 0.66 !important;
     --bg-200: 288.0 21.7% 13.5% / 0.84 !important;
@@ -143,7 +143,7 @@
   }
   @media (prefers-color-scheme: dark) {
 
-    html[data-mode="auto"], html[data-mode="system"] {
+    :root:not([data-mode="light"], [data-theme="light"], .light):is([data-mode="auto"], [data-mode="system"], :not([data-mode])), :root:not([data-mode="light"], [data-theme="light"], .light):is([data-mode="auto"], [data-mode="system"], :not([data-mode])) * {
       --bg-000: 288.0 20.8% 18.8% !important;
       --bg-100: 290.0 23.1% 10.2% / 0.66 !important;
       --bg-200: 288.0 21.7% 13.5% / 0.84 !important;
@@ -195,7 +195,7 @@
   html {
     background: #fdeef4;
   }
-  html[data-mode="dark"], html.dark {
+  :root:is([data-mode="dark"], [data-theme="dark"], .dark, [data-color-mode="dark"], :has(> body:is(.dark, [data-mode="dark"], [data-theme="dark"]))) {
     background: #1e1420;
   }
   body::before {
@@ -210,10 +210,7 @@
   }
 
   /* ---------- Rounded font ---------- */
-  body, button, input, textarea, select, [contenteditable],
-  .font-sans, .font-serif, .font-ui, .font-base, .font-styrene, .font-tiempos,
-  .font-claude-message, .font-claude-response, .font-user-message,
-  [data-testid="user-message"] {
+  body, body *:not(code, pre, kbd, samp, code *, pre *, svg, svg *) {
     font-family: "Pastel Rounded", "M PLUS Rounded 1c", "Nunito", "Quicksand", "Varela Round", ui-rounded, "SF Pro Rounded", system-ui, sans-serif !important;
     letter-spacing: 0.01em;
   }
@@ -260,8 +257,32 @@
   .rounded-2xl { border-radius: 24px !important; }
   .rounded-3xl { border-radius: 30px !important; }
 
+  /* ---------- Diagnostic tag (temporary, shows how the site marks its mode) ---------- */
+  html::after, body::after {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    z-index: 2147483647;
+    pointer-events: none;
+    padding: 4px 8px;
+    border-radius: 10px;
+    background: #ffe3efee;
+    color: #3a2231;
+    font: 500 10px/1.35 ui-monospace, monospace !important;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  html::after {
+    top: 64px;
+    content: "♡ pastel 1.1  html: class=" attr(class) " | data-mode=" attr(data-mode) " | data-theme=" attr(data-theme) " | lang=" attr(lang);
+  }
+  body::after {
+    top: 120px;
+    content: "body: class=" attr(class) " | data-mode=" attr(data-mode) " | data-theme=" attr(data-theme);
+  }
+
   /* ---------- Details ---------- */
   ::selection { background: #ffc4da; color: #3a2231; }
   html { scrollbar-color: #e9a3c2 transparent; }
-  html[data-mode="dark"] { scrollbar-color: #a86a8e transparent; }
+  :root:is([data-mode="dark"], [data-theme="dark"], .dark, [data-color-mode="dark"], :has(> body:is(.dark, [data-mode="dark"], [data-theme="dark"]))) { scrollbar-color: #a86a8e transparent; }
 }
