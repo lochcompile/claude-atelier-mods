@@ -1,7 +1,14 @@
 {
   "name": "pastel-theme",
-  "version": "0.3.0",
-  "description": "Tema kawaii estilo teclado: xadrez rosa, bolinhas, mensagens em teclas costuradas, coelhinho, gatinho, corações e estrelas animados.",
-  "author": { "name": "lochcompile" },
-  "keywords": ["theme", "pastel", "pink", "skin"]
+  "version": "0.3.1",
+  "description": "Kawaii keyboard theme: pink gingham, polka dots, messages as stitched keys, an animated bunny, kitten, hearts and stars.",
+  "author": {
+    "name": "lochcompile"
+  },
+  "keywords": [
+    "theme",
+    "pastel",
+    "pink",
+    "skin"
+  ]
 }

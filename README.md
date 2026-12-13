@@ -1,64 +1,90 @@
 # Claude Atelier Mods
 
-Biblioteca de temas e mods visuais para o Claude. Cada tema é um plugin oficial do Claude:
-não altera o app, não exige APK modificado e pode ser ligado ou desligado a qualquer momento.
+A library of themes and visual mods for Claude. Each theme is an official Claude plugin: it doesn't modify the app, needs no patched APK, and can be turned on or off at any time.
 
-## Temas
+## Themes
 
-| Tema | Descrição | Atalho |
+| Theme | Description | Shortcut |
 | --- | --- | --- |
-| [`pastel-theme`](plugins/pastel-theme) | Visual de teclado kawaii: xadrez rosa, bolinhas, mensagens em teclas costuradas com adesivos, coelhinho e gatinho originais. Modos claro e escuro. | `/pastel-theme` |
+| [`pastel-theme`](plugins/pastel-theme) | Kawaii keyboard look: pink gingham, polka dots, messages as stitched keys with stickers, and an original bunny and kitten. Light and dark modes. | `/pastel-theme` |
 
 ### pastel-theme
 
-![Prévia do pastel-theme no modo claro](docs/pastel-theme-claro.png)
-![Prévia do pastel-theme no modo escuro](docs/pastel-theme-escuro.png)
+![pastel-theme preview, light mode](docs/pastel-theme-light.png)
+![pastel-theme preview, dark mode](docs/pastel-theme-dark.png)
 
-*Prévias aproximadas, renderizadas fora do app; as cores finais vêm da paleta do tema.*
+*Approximate previews rendered outside the app; the final colors come from the theme's palette.*
 
-- **Fundo animado:** xadrez gingham rosa com bolinhas, uma barra de "candidatos" no topo e teclas costuradas nas laterais com coelhinho, gatinho, kaomoji `(•ω•)`, morango, laço, patinha, bala, leite, nuvem, cereja e estrelas. As teclas flutuam devagar e as estrelinhas piscam.
-- **Telas em pé (celular, tablet na vertical):** uma versão compacta da cena, que deixa o texto livre.
-- **Mensagens:** cada mensagem é uma tecla com borda costurada e um adesivo no canto (laço, estrela, coração ou brilho). As suas ficam em rosa ou lilás; as do Claude, em branco-rosado.
-- **Tipografia:** fonte sans do sistema em peso médio, com espaçamento e altura de linha mais arejados. Os temas do Claude só aceitam famílias genéricas de fonte, então não é possível embutir uma fonte própria.
-- **Cores do app:** superfícies rosadas com destaques em rosa, lilás e pêssego; vermelho, verde e âmbar mantêm o significado de erro, sucesso e aviso.
-- **Modo escuro:** versão "noite lilás", com as mesmas teclas e motivos.
-- **Sons (opcional):** sininhos suaves ao enviar e ao terminar uma resposta, só depois de ativar o alto-falante na barra de título.
-- **Atalho:** `/pastel-theme` liga ou desliga o tema, e a escolha fica salva.
+- **Animated background:** pink gingham with polka dots, a "candidate bar" across the top, and stitched keys along the sides with a bunny, a kitten, a `(•ω•)` kaomoji, a strawberry, a bow, a paw, a swirl candy, a milk carton, a cloud, cherries and stars. The keys float slowly and the sparkles twinkle.
+- **Upright screens (phones, tablets in portrait):** a compact version of the scene that keeps the text clear.
+- **Messages:** each message is a key with a stitched border and a sticker in one corner (a bow, a star, a heart or a sparkle). Yours are pink or lilac; Claude's are pinkish white.
+- **Typography:** the system sans font at medium weight, with airier letter spacing and line height. Claude themes only accept generic font families, so a custom font can't be embedded in the app theme. The Firefox version below includes a rounded font.
+- **App colors:** pink-tinted surfaces with pink, lilac and peach accents; red, green and amber keep their meaning of error, success and warning.
+- **Dark mode:** a "lilac night" version, not a plain inversion.
+- **Sounds (optional):** soft chimes when you send a message and when a reply finishes, only after you turn on the speaker in the title bar.
+- **Shortcut:** `/pastel-theme` turns the theme on or off, and the choice is remembered.
 
-Todos os personagens e motivos são desenhos originais deste repositório.
+All characters and motifs are original drawings made for this repository.
 
-## Instalação
+## Installation
 
-**No app desktop do Claude (Mac ou Windows):** clique no **+** ao lado da caixa de mensagem, depois em
-**Plugins** → **Add marketplace**, digite `lochcompile/claude-atelier-mods` e então **Add plugin** no tema desejado.
+**In the Claude desktop app (Mac or Windows):** click **+** next to the message box, then
+**Plugins** → **Add marketplace**, type `lochcompile/claude-atelier-mods`, then **Add plugin** on the theme you want.
 
-**No terminal, no prompt do Claude Code:**
+**In a terminal, at the Claude Code prompt:**
 
 ```
 /plugin install pastel-theme --marketplace lochcompile/claude-atelier-mods
 ```
 
-Responda `y` para adicionar a biblioteca e escolha o escopo (o primeiro, *user*, vale para todas as conversas).
+Answer `y` to add the library and pick a scope (the first one, *user*, applies to every conversation).
 
-**Num shell:**
+**From a shell:**
 
 ```
 claude plugin install pastel-theme --marketplace lochcompile/claude-atelier-mods
 ```
 
-## Onde os temas aparecem
+## Android, tablets and the browser (Firefox)
 
-Os temas são desenhados pelos apps do Claude que suportam temas de plugins: hoje, com certeza, o **app desktop**.
-O terminal e os editores de código não desenham temas. Em apps que ainda não desenham temas de plugins,
-o tema fica guardado e aparece assim que o app passar a suportá-los, sem reinstalar nada.
+The Claude mobile apps don't draw plugin themes yet. To use the theme on Android, there is a version for **claude.ai in Firefox**, with the same account and the same conversations as the app:
+[`userstyles/pastel-theme.user.css`](userstyles/pastel-theme.user.css).
 
-Configurações de acessibilidade (fonte maior, alto contraste) têm prioridade, e nesses casos o app usa o próprio estilo nas mensagens.
+![Preview on a phone, light mode](docs/firefox-phone-light.png)
+![Preview on a computer, dark mode](docs/firefox-desktop-dark.png)
 
-## Estrutura
+*Previews on a test page that mimics claude.ai; some details may need adjusting on the real site.*
+
+**Installing on Android (phone or tablet):**
+
+1. Install **Firefox** from the Play Store.
+2. In Firefox, open the **⋮** menu → **Extensions** → search for **Stylus** → **Add**.
+3. Open this link in Firefox:
+   `https://raw.githubusercontent.com/lochcompile/claude-atelier-mods/main/userstyles/pastel-theme.user.css`
+   and tap **Install style**. If the install screen doesn't open, open Stylus from **⋮** → **Extensions** → **Stylus** → **Manage** → **Import**, and paste the file's contents.
+4. Open **claude.ai**, sign in, and use **⋮** → **Add to Home screen** to get an icon like an app's.
+
+Stylus checks for updates on its own and downloads new versions from this repository. To turn the theme off, tap the Stylus icon in the extensions menu.
+
+**On a computer:** the same installation works in Firefox and Chrome with the Stylus extension.
+
+**What the Firefox version includes:** the same kawaii keyboard scene, messages as stitched keys, the pink and lilac palette in light and dark modes, and the rounded font **M PLUS Rounded 1c** embedded (SIL Open Font License 1.1, in [`userstyles/OFL-M-PLUS-Rounded-1c.txt`](userstyles/OFL-M-PLUS-Rounded-1c.txt)).
+
+## Where the themes show
+
+Plugin themes are drawn by the Claude apps that support them: today, for certain, the **desktop app**.
+The terminal and code editors don't draw themes. In apps that don't draw plugin themes yet,
+the theme is kept and shows up once the app supports them, with nothing to reinstall.
+
+Accessibility settings (larger text, high contrast) take precedence, and in those cases the app uses its own style for messages.
+
+## Structure
 
 ```
-.claude-plugin/marketplace.json   catálogo da biblioteca
-plugins/<tema>/                   um plugin por tema
+.claude-plugin/marketplace.json   the library's catalog
+plugins/<theme>/                  one plugin per theme
+userstyles/                       browser versions (Stylus)
+docs/                             preview images
 ```
 
-Para adicionar um tema, crie `plugins/<nome>/` e inclua uma entrada em `.claude-plugin/marketplace.json`.
+To add a theme, create `plugins/<name>/` and add an entry to `.claude-plugin/marketplace.json`.
