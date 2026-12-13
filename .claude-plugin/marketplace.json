@@ -4,14 +4,14 @@
     "name": "lochcompile"
   },
   "metadata": {
-    "description": "Biblioteca de temas e mods visuais para o Claude."
+    "description": "A library of themes and visual mods for Claude."
   },
   "plugins": [
     {
       "name": "pastel-theme",
       "source": "./plugins/pastel-theme",
-      "description": "Tema kawaii estilo teclado: xadrez rosa, bolinhas, mensagens em teclas costuradas, coelhinho, gatinho, corações e estrelas animados.",
-      "version": "0.3.0"
+      "description": "Kawaii keyboard theme: pink gingham, polka dots, messages as stitched keys, an animated bunny, kitten, hearts and stars.",
+      "version": "0.3.1"
     }
   ]
 }

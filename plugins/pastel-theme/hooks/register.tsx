@@ -6,7 +6,7 @@ import { SCENE } from './scene.js'
 
 // Pastel theme: a kawaii keyboard look in baby pink, lilac and peach, by day and by night.
 const { theme, problems } = makeColors({
-  label: 'Rosinha Fofa',
+  label: 'Pastel Theme',
   roles: { accent: '#e0609a', danger: '#d23c5a', success: '#4f9a6b', warning: '#d9853b', pro: '#9a6bd1' },
   light: {
     gray: {
@@ -124,14 +124,14 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'pastel-theme',
-      description: 'Liga ou desliga o tema pastel (Rosinha Fofa)',
+      description: 'Turn the pastel theme on or off',
     })
 
     if (!(await isOff($))) {
       const set = await apply($)
 
       if (set?.isDrawn) {
-        $.ui.toast('ʚ♡ɞ Rosinha Fofa ativada ✧')
+        $.ui.toast('ʚ♡ɞ Pastel Theme is on ✧')
       }
     }
 
@@ -146,15 +146,15 @@ export const register: Register = on => {
 
       return {
         text: set?.isDrawn
-          ? 'ʚ♡ɞ Rosinha Fofa ligada ✧'
-          : 'ʚ♡ɞ Rosinha Fofa ligada, mas este app ainda não desenha temas: ' + (set?.reason ?? 'o app recusou o tema'),
+          ? 'ʚ♡ɞ Pastel Theme is on ✧'
+          : 'ʚ♡ɞ Pastel Theme is on, but this app does not draw themes yet: ' + (set?.reason ?? 'the app declined the theme'),
       }
     }
 
     await $.store.set('off', true)
     await $.theme.clear()
 
-    return { text: 'Rosinha Fofa desligada. Digite /pastel-theme para ligar de novo.' }
+    return { text: 'Pastel Theme is off. Type /pastel-theme to turn it back on.' }
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
@@ -164,6 +164,6 @@ export const register: Register = on => {
 
     const { Svg } = $.ui.resolve(e)
 
-    return <Svg source={SCENE} alt="Teclado kawaii pastel: xadrez rosa, bolinhas, teclas costuradas com coelhinho, gatinho, corações e estrelas" />
+    return <Svg source={SCENE} alt="Pastel kawaii keyboard: pink gingham, polka dots, stitched keys with a bunny, a kitten, hearts and stars" />
   })
 }

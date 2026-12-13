@@ -21,11 +21,11 @@ test('the look is set at session start, and /pastel-theme turns it off and on', 
 
   const off = await $.command.run(RUN)
   expect(clears).toBe(1)
-  expect(JSON.stringify(off)).toContain('desligada')
+  expect(JSON.stringify(off)).toContain('is off')
 
   const back = await $.command.run(RUN)
   expect(sets).toBe(2)
-  expect(JSON.stringify(back)).toContain('ligada')
+  expect(JSON.stringify(back)).toContain('is on')
 })
 
 test('the backdrop draws the pastel scene on desktop and mobile', async $ => {
