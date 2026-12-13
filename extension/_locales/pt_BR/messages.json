@@ -1,0 +1,141 @@
+{
+ "extName": {
+  "message": "Atelier – temas para o Claude"
+ },
+ "extDescription": {
+  "message": "Biblioteca de temas para o claude.ai: escolha um tema, e os novos da biblioteca chegam sozinhos. Não oficial, sem vínculo com a Anthropic."
+ },
+ "on": {
+  "message": "Ligado"
+ },
+ "off": {
+  "message": "Desligado"
+ },
+ "statusApplied": {
+  "message": "Tema ligado nesta aba"
+ },
+ "statusReload": {
+  "message": "Recarregue a aba do claude.ai para ver o tema"
+ },
+ "statusNotClaude": {
+  "message": "Abra o claude.ai para ver o tema"
+ },
+ "statusOff": {
+  "message": "Temas desligados"
+ },
+ "statusNoAccess": {
+  "message": "O Atelier precisa da sua permissão para mudar o claude.ai"
+ },
+ "allow": {
+  "message": "Permitir no claude.ai"
+ },
+ "library": {
+  "message": "Biblioteca"
+ },
+ "active": {
+  "message": "Em uso"
+ },
+ "use": {
+  "message": "Usar"
+ },
+ "new": {
+  "message": "Novo"
+ },
+ "by": {
+  "message": "por $N$",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "version": {
+  "message": "v$N$",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "updatedAgo": {
+  "message": "Biblioteca conferida $N$",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "never": {
+  "message": "nunca"
+ },
+ "justNow": {
+  "message": "agora mesmo"
+ },
+ "minutesAgo": {
+  "message": "há $N$ min",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "hoursAgo": {
+  "message": "há $N$ h",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "daysAgo": {
+  "message": "há $N$ d",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "update": {
+  "message": "Buscar temas novos"
+ },
+ "updating": {
+  "message": "Buscando…"
+ },
+ "updateFailed": {
+  "message": "Não deu para falar com a biblioteca. Ele tenta de novo mais tarde."
+ },
+ "autoUpdate": {
+  "message": "Receber temas novos sozinho"
+ },
+ "details": {
+  "message": "Detalhes para consertar um tema"
+ },
+ "copy": {
+  "message": "Copiar"
+ },
+ "copied": {
+  "message": "Copiado"
+ },
+ "empty": {
+  "message": "A biblioteca está vazia. Busque temas novos para preenchê-la."
+ },
+ "footer": {
+  "message": "Não oficial. Os temas mudam só a aparência do claude.ai neste aparelho."
+ },
+ "themesOne": {
+  "message": "$N$ tema",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "themesMany": {
+  "message": "$N$ temas",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ }
+}
