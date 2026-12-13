@@ -1,0 +1,18 @@
+{
+  "id": "pastel-theme",
+  "name": "Pastel Theme",
+  "version": "1.2.0",
+  "author": "lochcompile",
+  "description": {
+    "en": "Kawaii keyboard look: pink gingham, polka dots, messages as stitched keys, a bunny, a kitten, hearts and stars.",
+    "pt_BR": "Visual de teclado kawaii: xadrez rosa, bolinhas, mensagens como teclas costuradas, coelhinho, gatinho, corações e estrelinhas."
+  },
+  "colors": ["#fbe6ef", "#e0609a", "#b48ae0", "#ffd2bd"],
+  "css": "theme.css",
+  "preview": "preview.webp",
+  "fonts": [
+    { "family": "Pastel Rounded", "weight": "500", "file": "fonts/mplus-500.woff2" },
+    { "family": "Pastel Rounded", "weight": "800", "file": "fonts/mplus-800.woff2" }
+  ],
+  "fontLicense": "M PLUS Rounded 1c, SIL Open Font License 1.1 (fonts/OFL.txt)"
+}

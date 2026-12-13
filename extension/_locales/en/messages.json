@@ -1,0 +1,141 @@
+{
+ "extName": {
+  "message": "Atelier – themes for Claude"
+ },
+ "extDescription": {
+  "message": "A theme library for claude.ai: pick a theme, and new ones from the library arrive by themselves. Unofficial, not affiliated with Anthropic."
+ },
+ "on": {
+  "message": "On"
+ },
+ "off": {
+  "message": "Off"
+ },
+ "statusApplied": {
+  "message": "Theme on in this tab"
+ },
+ "statusReload": {
+  "message": "Reload the claude.ai tab to see the theme"
+ },
+ "statusNotClaude": {
+  "message": "Open claude.ai to see the theme"
+ },
+ "statusOff": {
+  "message": "Themes are off"
+ },
+ "statusNoAccess": {
+  "message": "Atelier needs your permission to change claude.ai"
+ },
+ "allow": {
+  "message": "Allow on claude.ai"
+ },
+ "library": {
+  "message": "Library"
+ },
+ "active": {
+  "message": "In use"
+ },
+ "use": {
+  "message": "Use"
+ },
+ "new": {
+  "message": "New"
+ },
+ "by": {
+  "message": "by $N$",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "version": {
+  "message": "v$N$",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "updatedAgo": {
+  "message": "Library checked $N$",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "never": {
+  "message": "never"
+ },
+ "justNow": {
+  "message": "just now"
+ },
+ "minutesAgo": {
+  "message": "$N$ min ago",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "hoursAgo": {
+  "message": "$N$ h ago",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "daysAgo": {
+  "message": "$N$ d ago",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "update": {
+  "message": "Check for new themes"
+ },
+ "updating": {
+  "message": "Checking…"
+ },
+ "updateFailed": {
+  "message": "Couldn't reach the library. It will try again later."
+ },
+ "autoUpdate": {
+  "message": "Get new themes automatically"
+ },
+ "details": {
+  "message": "Details for fixing a theme"
+ },
+ "copy": {
+  "message": "Copy"
+ },
+ "copied": {
+  "message": "Copied"
+ },
+ "empty": {
+  "message": "The library is empty. Check for new themes to fill it."
+ },
+ "footer": {
+  "message": "Unofficial. Themes change only how claude.ai looks on this device."
+ },
+ "themesOne": {
+  "message": "$N$ theme",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "themesMany": {
+  "message": "$N$ themes",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ }
+}

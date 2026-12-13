@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f58fbd"/><stop offset="1" stop-color="#a98bf0"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#g)"/><path d="M16 6.5c.7 4.6 2.9 6.8 7.5 7.5-4.6.7-6.8 2.9-7.5 7.5-.7-4.6-2.9-6.8-7.5-7.5 4.6-.7 6.8-2.9 7.5-7.5Z" fill="#fff"/><circle cx="23.5" cy="22.5" r="2" fill="#fff" opacity=".85"/></svg>
+    <span>Atelier</span>
+  </div>
+  <label class="switch" title="">
+    <input type="checkbox" id="enabled">
+    <span class="track"><span class="thumb"></span></span>
+  </label>
+</header>
+
+<div class="status" id="status" data-kind="idle"><span class="dot"></span><span id="statusText"></span><button id="allow" class="link" hidden></button></div>
+
+<section>
+  <h2><span data-i18n="library"></span> <span class="count" id="count"></span></h2>
+  <div id="themes" class="themes"></div>
+</section>
+
+<section class="tools">
+  <div class="row">
+    <button id="refresh" class="ghost"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 4v3.5h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="refreshText"></span></button>
+    <span class="muted" id="checked"></span>
+  </div>
+  <p class="error" id="error" hidden></p>
+  <label class="check"><input type="checkbox" id="autoUpdate"><span data-i18n="autoUpdate"></span></label>
+  <details id="details">
+    <summary data-i18n="details"></summary>
+    <pre id="probe"></pre>
+    <button id="copy" class="ghost small" data-i18n="copy"></button>
+  </details>
+</section>
+
+<footer class="muted" data-i18n="footer"></footer>
+<script src="popup.js"></script>
+</body>
+</html>
