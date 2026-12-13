@@ -105,7 +105,10 @@ export const messageRules = (p, o = {}) => {
 
 // The band under the message box: the composer's outer wrapper (the child of the conversation
 // column that holds the chat input but no messages) fades into a solid colour.
-export const composerBand = colour => `  *:has(${USER}, ${BOT}) > *:has([data-testid="chat-input"], [data-chat-input-container]):not(:has(${USER}, ${BOT})) {
+// inputs: the message boxes to look for (CODE_INPUT adds the claude.ai/code one).
+export const CHAT_INPUT = '[data-testid="chat-input"], [data-chat-input-container]'
+export const CODE_INPUT = '[data-testid="code-prompt-input"], [data-cds="ChatComposer"], fieldset[data-perf-region="composer"]'
+export const composerBand = (colour, inputs = CHAT_INPUT) => `  *:has(${USER}, ${BOT}) > *:has(${inputs}):not(:has(${USER}, ${BOT})) {
     background: linear-gradient(to bottom, transparent, ${colour} 22px) !important;
   }`
 

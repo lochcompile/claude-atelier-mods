@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Nocturne Gothic for Claude
 @namespace    github.com/lochcompile/claude-atelier-mods
-@version      1.0.0
+@version      1.0.1
 @description  Gothic theme for claude.ai in black and white ink: damask, baroque scrollwork, a rosary, roses, a candelabrum, lace and reliquary frames, and blackletter headings.
 @author       lochcompile
 @homepageURL  https://github.com/lochcompile/claude-atelier-mods
@@ -488,8 +488,26 @@
     border-left: 2px solid #5a5a5a !important;
   }
 
-  /* ---------- The band under the message box: SITE SELECTORS ---------- */
-  *:has([data-testid="user-message"], [class*="--cds-bg-user-message"], [data-testid="assistant-message"], [data-cds="AssistantMessage"], .font-claude-message, .font-claude-response) > *:has([data-testid="chat-input"], [data-chat-input-container]):not(:has([data-testid="user-message"], [class*="--cds-bg-user-message"], [data-testid="assistant-message"], [data-cds="AssistantMessage"], .font-claude-message, .font-claude-response)) {
+  /* ---------- claude.ai/code: no frame without text: SITE SELECTORS ----------
+     There every step of a reply is its own message: tool rows ("Ran 6 commands") keep a fine
+     line, and a step with nothing in it yet draws nothing. */
+  :is([data-testid="assistant-message"], [data-cds="AssistantMessage"], .font-claude-message, .font-claude-response):not(:has(p, li, pre, table, blockquote, h1, h2, h3, h4, h5, h6)) {
+    border: 0 !important;
+    border-image: none !important;
+    border-left: 1px solid rgb(255 255 255 / 0.28) !important;
+    padding: 0 0 0 14px !important;
+    filter: none !important;
+    background: none !important;
+  }
+  :is([data-testid="assistant-message"], [data-cds="AssistantMessage"], .font-claude-message, .font-claude-response):not(:has(p, li, pre, table, blockquote, h1, h2, h3, h4, h5, h6)):not(:has(button, a, svg, img, [role="button"])) {
+    border-left: 0 !important;
+  }
+
+  /* ---------- The band under the message box (chat and claude.ai/code): SITE SELECTORS ---------- */
+  *:has([data-testid="user-message"], [class*="--cds-bg-user-message"], [data-testid="assistant-message"], [data-cds="AssistantMessage"], .font-claude-message, .font-claude-response) > *:has([data-testid="chat-input"], [data-chat-input-container], [data-testid="code-prompt-input"], [data-cds="ChatComposer"], fieldset[data-perf-region="composer"]):not(:has([data-testid="user-message"], [class*="--cds-bg-user-message"], [data-testid="assistant-message"], [data-cds="AssistantMessage"], .font-claude-message, .font-claude-response)) {
+    background: linear-gradient(to bottom, transparent, #000000 22px) !important;
+  }
+  fieldset[data-perf-region="composer"] {
     background: linear-gradient(to bottom, transparent, #000000 22px) !important;
   }
 
