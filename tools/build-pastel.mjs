@@ -4,6 +4,7 @@
 // Run: node tools/build-pastel.mjs
 import fs from 'node:fs'
 import path from 'node:path'
+import { uri, hsl, legacyVars, cdsVars as cds, DARK, USER, BOT, MONO, modes, surfaceClasses, fontRules, messageRules, composerBand, bubbleVars } from './lib/claude.mjs'
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const H = ROOT + '/plugins/pastel-theme/hooks/'
 const FONTS = ROOT + '/themes/pastel-theme/fonts/'
@@ -18,22 +19,12 @@ for (let i = end; i < SCENE.length; i++) { if (SCENE[i] === '{') depth++; if (SC
 const darkRules = SCENE.slice(at + DM.length, end)
 const lightScene = SCENE.slice(0, at) + SCENE.slice(end + 1)
 const darkScene = SCENE.slice(0, at) + darkRules + SCENE.slice(end + 1)
-const uri = svg => `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29')}")`
 
 const keycap = (body, border, stitch, orn, ornC) => uri(
   `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><path d="${BODY}" fill="${body}"/><path d="${BODY}" fill="none" stroke="${border}" stroke-width="2"/>` +
   `<path d="${STITCH}" fill="none" stroke="${stitch}" stroke-width="1.6" stroke-linecap="round"/>` +
   `<path d="${orn}" fill="${ornC}"/><path d="${orn}" fill="none" stroke="${border}" stroke-width="1.2" stroke-linejoin="round"/></svg>`)
 
-// Hex to the "H S% L%" triplets claude.ai keeps in its color variables.
-const hsl = (hex, alpha) => {
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
-  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn
-  let h = 0, s = 0
-  if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360 }
-  const t = `${h.toFixed(1)} ${(s * 100).toFixed(1)}% ${(l * 100).toFixed(1)}%`
-  return alpha === undefined ? t : `${t} / ${alpha}`
-}
 const P = {
   light: {
     'bg-000': ['#fffbfd'], 'bg-100': ['#fdeef4', 0.62], 'bg-200': ['#fbe6ef', 0.8], 'bg-300': ['#f8dbe8'], 'bg-400': ['#f3cddd'], 'bg-500': ['#ecbcd1'],
@@ -56,7 +47,7 @@ const P = {
     'danger-000': ['#ff9aae'], 'danger-100': ['#f07890'], 'danger-200': ['#d23c5a'], 'danger-900': ['#3d1a24'],
   },
 }
-const vars = mode => Object.entries(P[mode]).map(([k, [hex, a]]) => `    --${k}: ${hsl(hex, a)} !important;`).join('\n')
+const vars = mode => legacyVars(P[mode])
 const K = {
   light: { user: keycap('#fffbfd', '#e9a3c2', '#f6c9dc', ORNAMENTS.bowL, '#e0609a'), bot: keycap('#ffffff', '#d7b8e8', '#e6d6f4', ORNAMENTS.heart, '#e0609a'), ink: '#3a2231', accent: '#c2306f', link: '#9a6bd1', code: '#f8e4ee', veil: 'rgb(253 238 244 / 0.45)', veilTall: 'rgb(253 238 244 / 0.62)' },
   dark: { user: keycap('#4a2442', '#d06a9c', '#6e3a62', ORNAMENTS.bowL, '#ec7dad'), bot: keycap('#302234', '#a86a8e', '#52364f', ORNAMENTS.heart, '#ec7dad'), ink: '#fbe9f3', accent: '#f59cc4', link: '#cdb6ff', code: '#46334a', veil: 'rgb(30 20 32 / 0.40)', veilTall: 'rgb(30 20 32 / 0.58)' },
@@ -72,7 +63,7 @@ const face = (w, f, url) => `@font-face {
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }`
 const FONT = `"Pastel Rounded", "M PLUS Rounded 1c", "Nunito", "Quicksand", "Varela Round", ui-rounded, "SF Pro Rounded", system-ui, sans-serif`
-const MONO = `ui-monospace, "SFMono-Regular", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace`
+
 
 // claude.ai's newer design system ("CDS", html.cds-root) paints with full colours, not triplets.
 // Page surfaces stay see-through so the scene shows; cards, menus and the composer stay solid.
@@ -94,13 +85,9 @@ const CDS = {
     'border-accent': '#ec7dad', 'border-danger': '#f07890', 'border-success': '#8fd3a6', 'border-warning': '#f3b27a',
   },
 }
-// Each CDS colour goes by two names: --surface-1 and --cds-surface-1 (page-bg only as --cds-page-bg).
-const cdsVars = mode => Object.entries(CDS[mode]).flatMap(([k, v]) =>
-  (k === 'page-bg' ? [`--cds-${k}`] : [`--${k}`, `--cds-${k}`]).map(n => `    ${n}: ${v} !important;`)).join('\n')
+const cdsVars = mode => cds(CDS[mode])
 
 const FONT_VAR = `    --font-sans: ${FONT} !important;\n    --font-ui: ${FONT} !important;`
-const DARK = ':root:is([data-mode="dark"], [data-theme="dark"], .dark, [data-color-mode="dark"], :has(> body:is(.dark, [data-mode="dark"], [data-theme="dark"])))'
-const AUTO = ':root:not([data-mode="light"], [data-theme="light"], .light):is([data-mode="auto"], [data-mode="system"], :not([data-mode]))'
 const modeBlock = (sel, m) => `
   ${sel} {
 ${vars(m)}
@@ -114,18 +101,11 @@ ${FONT_VAR}
     --pastel-accent: ${K[m].accent};
     --pastel-link: ${K[m].link};
     --pastel-code: ${K[m].code};
-    --cds-bg-user-message: ${m === 'light' ? '#fffbfd' : '#4a2442'} !important;
-    --cds-bg-user-message-personal: ${m === 'light' ? '#fffbfd' : '#4a2442'} !important;
-    --cds-text-user-message-personal: ${K[m].ink} !important;
+${bubbleVars(m === 'light' ? '#fffbfd' : '#4a2442', K[m].ink)}
     --pastel-veil: ${K[m].veil};
     --pastel-veil-tall: ${K[m].veilTall};
     color-scheme: ${m};
   }`
-
-// How claude.ai marks messages. The user's: the old test id, or the newer feed bubble, which is
-// painted with bg-[var(--cds-bg-user-message…)]. Claude's: test id, CDS attribute, old classes.
-const USER = '[data-testid="user-message"], [class*="--cds-bg-user-message"]'
-const BOT = '[data-testid="assistant-message"], [data-cds="AssistantMessage"], .font-claude-message, .font-claude-response'
 
 // The look itself, shared by the extension and the userstyle. Fonts come separately.
 const body = `
@@ -136,20 +116,10 @@ const body = `
   }
 
   /* ---------- Palette: SITE SELECTORS (claude.ai colour variables, old and CDS) ---------- */
-${modeBlock(':root, :root *', 'light')}
-${modeBlock(DARK + ', ' + DARK + ' *', 'dark')}
-  @media (prefers-color-scheme: dark) {
-${modeBlock(AUTO + ', ' + AUTO + ' *', 'dark').replace(/\n/g, '\n  ')}
-  }
+${modes(modeBlock)}
 
   /* ---------- Surfaces by class: SITE SELECTORS (CDS utility classes) ---------- */
-  .bg-surface-0 { background-color: var(--surface-0) !important; }
-  .bg-surface-1 { background-color: var(--surface-1) !important; }
-  .bg-surface-2 { background-color: var(--surface-2) !important; }
-  .bg-surface-3 { background-color: var(--surface-3) !important; }
-  .text-primary { color: var(--text-primary) !important; }
-  .text-secondary { color: var(--text-secondary) !important; }
-  .text-muted { color: var(--text-muted) !important; }
+${surfaceClasses()}
 
   /* ---------- Animated background ---------- */
   html {
@@ -175,63 +145,16 @@ ${modeBlock(AUTO + ', ' + AUTO + ' *', 'dark').replace(/\n/g, '\n  ')}
   }
 
   /* ---------- Rounded font ---------- */
-  body, body *:not(code, pre, kbd, samp, code *, pre *, svg, svg *) {
-    font-family: ${FONT} !important;
-    letter-spacing: 0.01em;
-  }
-  code, pre, kbd, samp, pre *, code *, .font-mono {
-    font-family: ${MONO} !important;
-    letter-spacing: 0;
-  }
+${fontRules(FONT)}
 
   /* ---------- Messages as stitched keys: SITE SELECTORS ---------- */
-  ${USER} {
-    border: 2px solid transparent !important;
-    border-image: var(--pastel-user) 32 fill / 26px / 0 round !important;
-    background: none !important;
-    padding: 18px 20px 14px !important;
-    color: var(--pastel-ink) !important;
-    filter: drop-shadow(0 3px 6px #d0709a30);
-  }
-  /* The bubble claude.ai draws around the user's message: the key replaces it. */
-  [class*="bg-"]:has([data-testid="user-message"]):not([class*="--cds-bg-user-message"]):not(:has(${BOT})):not(html, body, main) {
-    background: none !important;
-    box-shadow: none !important;
-    border-color: transparent !important;
-  }
-  ${BOT} {
-    border: 2px solid transparent !important;
-    border-image: var(--pastel-bot) 32 fill / 26px / 0 round !important;
-    padding: 20px 22px 14px !important;
-    color: var(--pastel-ink) !important;
-    filter: drop-shadow(0 3px 6px #d0709a26);
-  }
-  /* Only the outer card when the old and new names are nested. */
-  :is(${BOT}) :is(${BOT}), :is(${USER}) :is(${USER}) {
-    border: 0 !important;
-    border-image: none !important;
-    padding: 0 !important;
-    filter: none !important;
-  }
-  :is(${BOT}) :is(h1, h2, h3, h4) {
-    color: var(--pastel-accent) !important;
-    font-weight: 800 !important;
-  }
-  :is(${BOT}) a {
-    color: var(--pastel-link) !important;
-  }
-  :is(${BOT}) pre {
-    border-radius: 16px !important;
-    background-color: var(--pastel-code) !important;
-  }
+${messageRules('pastel')}
 
   /* ---------- The band under the message box: SITE SELECTORS ----------
      The composer's outer wrapper (the child of the conversation column that holds the
      chat input but no messages) gets a solid page colour, so replies don't show through
      behind the model picker. */
-  *:has(${USER}, ${BOT}) > *:has([data-testid="chat-input"], [data-chat-input-container]):not(:has(${USER}, ${BOT})) {
-    background: linear-gradient(to bottom, transparent, var(--pastel-page) 22px) !important;
-  }
+${composerBand('var(--pastel-page)')}
 
   /* ---------- Rounded corners: SITE SELECTORS (Tailwind classes) ---------- */
   .rounded-lg { border-radius: 14px !important; }

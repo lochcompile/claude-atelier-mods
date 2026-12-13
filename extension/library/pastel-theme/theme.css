@@ -393,7 +393,7 @@ code, pre, kbd, samp, pre *, code *, .font-mono {
   color: var(--pastel-ink) !important;
   filter: drop-shadow(0 3px 6px #d0709a30);
 }
-/* The bubble claude.ai draws around the user's message: the key replaces it. */
+/* The bubble claude.ai draws around the user's message: the card replaces it. */
 [class*="bg-"]:has([data-testid="user-message"]):not([class*="--cds-bg-user-message"]):not(:has([data-testid="assistant-message"], [data-cds="AssistantMessage"], .font-claude-message, .font-claude-response)):not(html, body, main) {
   background: none !important;
   box-shadow: none !important;
