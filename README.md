@@ -67,7 +67,7 @@ claude plugin install pastel-theme --marketplace lochcompile/claude-atelier-mods
 | Theme | Look |
 | --- | --- |
 | **Pastel Theme** | Kawaii keyboard: pink gingham, polka dots, messages as stitched keys, a bunny, a kitten, hearts and stars, and a rounded font. |
-| **Nocturne Gothic** | Black and silver: damask, baroque scrollwork, a rosary, roses, a candelabrum, lace for your messages and a reliquary frame for Claude's, EB Garamond text and blackletter headings. Always dark. |
+| **Nocturne Gothic** | Lace and ink: pure black and bright white, high contrast. Damask, baroque scrollwork, a rosary, roses, a candelabrum, lace for your messages and a reliquary frame for Claude's, EB Garamond text and blackletter headings. Always dark. |
 
 ![Nocturne Gothic on claude.ai](docs/nocturne-gothic-phone.png)
 

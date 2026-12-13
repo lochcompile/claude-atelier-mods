@@ -1,4 +1,4 @@
-// Builds Nocturne Gothic for claude.ai: black and silver, baroque scrollwork, a rosary, roses,
+// Builds Nocturne Gothic for claude.ai: black and white ink, baroque scrollwork, a rosary, roses,
 // a candelabrum, lace and reliquary frames for messages. All drawings are original.
 //   themes/nocturne-gothic/theme.css      what the Atelier extension downloads and applies
 //   userstyles/nocturne-gothic.user.css   the same look as a Stylus userstyle
@@ -12,10 +12,11 @@ const DIR = ROOT + '/themes/nocturne-gothic/'
 const VERSION = JSON.parse(fs.readFileSync(DIR + 'theme.json', 'utf8')).version
 
 // ---------- colours ----------
+// "Lace and ink": pure black and bright white, high contrast, like an inked page. No colour at all.
 const C = {
-  page: '#08080a', ink: '#ece8e1', soft: '#c9c5cc', muted: '#9a97a0',
-  silver: '#bdbdc6', silverDim: '#8e8e97', crimson: '#8e1b2e', crimsonLit: '#c23a52', rose: '#e07a8c',
-  cardBot: '#0c0c0f', cardUser: '#141317', code: '#16151a',
+  page: '#000000', ink: '#ffffff', soft: '#e2e2e2', muted: '#a8a8a8',
+  silver: '#f4f4f4', silverDim: '#9a9a9a', crimson: '#5a5a5a', crimsonLit: '#d8d8d8', rose: '#ffffff',
+  cardBot: '#040404', cardUser: '#0a0a0a', code: '#111111', damask: '#ffffff', flame: '#f7f3ea',
 }
 const svg = (w, h, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"${extra}>${body}</svg>`
 const g = (body, t = '') => `<g${t ? ` transform="${t}"` : ''}>${body}</g>`
@@ -70,7 +71,7 @@ const motif = (cx, cy) => {
   return g([0, 90, 180, 270].map(a => g(arm, `rotate(${a})`)).join('') + `<path d="M0 -5 L5 0 L0 5 L-5 0Z" stroke="none" fill="currentColor"/>`, `translate(${cx} ${cy})`)
 }
 const damask = svg(220, 220,
-  `<g stroke="#c8c8d7" stroke-opacity="0.075" stroke-width="1.3" color="#c8c8d7" fill-opacity="0.075">` +
+  `<g stroke="${C.damask}" stroke-opacity="0.075" stroke-width="1.3" color="${C.damask}" fill-opacity="0.075">` +
   [[110, 110], [0, 0], [220, 0], [0, 220], [220, 220]].map(([x, y]) => motif(x, y)).join('') +
   `<path d="M55 157 V173 M50 162 H60 M165 47 V63 M160 52 H170" stroke-width="1.1"/></g>`)
 
@@ -107,21 +108,21 @@ const rosary = (() => {
   return chain + beads + medal + cross
 })()
 
-// Roses for the bottom-left: one crimson, one silver, leaves and a thorned stem.
+// Roses for the bottom-left: one bright, one dim, leaves and a thorned stem.
 const roseHead = (x, y, r, fill, line) =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>` +
   `<path d="M${x} ${y} m-${r * 0.22} 0 a${r * 0.22} ${r * 0.22} 0 1 1 ${r * 0.44} 0 a${r * 0.44} ${r * 0.44} 0 1 1 -${r * 0.88} 0 a${r * 0.66} ${r * 0.66} 0 1 1 ${r * 1.32} 0 a${r * 0.88} ${r * 0.88} 0 1 1 -${r * 1.76} 0" fill="none" stroke="${line}" stroke-width="${(r / 11).toFixed(2)}" stroke-linecap="round"/>`
-const leaf = t => `<path d="M0 0 C8 -10 24 -10 32 0 C24 10 8 10 0 0Z M2 0 H28" fill="#26252b" stroke="${C.silverDim}" stroke-width="0.9" transform="${t}"/>`
+const leaf = t => `<path d="M0 0 C8 -10 24 -10 32 0 C24 10 8 10 0 0Z M2 0 H28" fill="#141414" stroke="${C.silverDim}" stroke-width="0.9" transform="${t}"/>`
 const roses =
   `<path d="M60 296 C70 270 82 246 92 222 M118 296 C124 280 128 266 134 254" fill="none" stroke="${C.silverDim}" stroke-width="1.6"/>` +
   `<path d="M74 262 l-6 -3 M84 240 l6 -1 M126 272 l5 -3" stroke="${C.silverDim}" stroke-width="1.2"/>` +
   leaf('translate(76 258) rotate(-150)') + leaf('translate(88 236) rotate(-20)') + leaf('translate(128 270) rotate(-35) scale(0.8)') +
-  roseHead(96, 206, 22, '#5a0d1b', '#d8566e') + roseHead(138, 244, 14, '#1b1a20', C.silver)
+  roseHead(96, 206, 22, '#1a1a1a', C.silver) + roseHead(138, 244, 14, '#0c0c0c', C.silverDim)
 
 // A three-armed candelabrum for the bottom-right, flames flickering.
 const candelabrum = (() => {
-  const flame = (x, y, d) => `<path class="f" style="animation-delay:${d}s;transform-origin:${x}px ${y}px" d="M${x} ${y - 16} C${x + 5} ${y - 8} ${x + 5} ${y - 2} ${x} ${y} C${x - 5} ${y - 2} ${x - 5} ${y - 8} ${x} ${y - 16}Z" fill="#f1d9a6"/>` +
-    `<ellipse cx="${x}" cy="${y - 7}" rx="14" ry="16" fill="#f1d9a6" fill-opacity="0.07"/>`
+  const flame = (x, y, d) => `<path class="f" style="animation-delay:${d}s;transform-origin:${x}px ${y}px" d="M${x} ${y - 16} C${x + 5} ${y - 8} ${x + 5} ${y - 2} ${x} ${y} C${x - 5} ${y - 2} ${x - 5} ${y - 8} ${x} ${y - 16}Z" fill="${C.flame}"/>` +
+    `<ellipse cx="${x}" cy="${y - 7}" rx="14" ry="16" fill="${C.flame}" fill-opacity="0.07"/>`
   const candle = (x, top) => `<rect x="${x - 4.5}" y="${top}" width="9" height="${226 - top}" fill="#e9e4da"/><path d="M${x - 4.5} ${top + 6} q3 6 0 12" stroke="#c9c2b4" stroke-width="1.2" fill="none"/>`
   return `<style>.f{animation:fl 2.4s ease-in-out infinite alternate}@keyframes fl{0%{transform:scale(1,1);opacity:.95}40%{transform:scale(.92,1.08);opacity:1}100%{transform:scale(1.05,.94);opacity:.85}}</style>` +
     candle(230, 176) + candle(202, 194) + candle(258, 194) +
@@ -145,22 +146,22 @@ const cornerBR = svg(CORNER, CORNER, g(scroll, `translate(${CORNER} ${CORNER}) s
 
 // ---------- palette ----------
 const LEGACY = {
-  'bg-000': ['#17161a'], 'bg-100': ['#08080a', 0.6], 'bg-200': ['#0d0d10', 0.82], 'bg-300': ['#1b1a1f'], 'bg-400': ['#232227'], 'bg-500': ['#2c2b31'],
-  'text-000': ['#f4f1ea'], 'text-100': ['#ece8e1'], 'text-200': ['#c9c5cc'], 'text-300': ['#a9a6ad'], 'text-400': ['#8d8a92'], 'text-500': ['#716e76'],
-  'accent-brand': ['#b3263d'], 'accent-main-000': ['#d94a62'], 'accent-main-100': ['#b3263d'], 'accent-main-200': ['#8e1b2e'], 'accent-main-900': ['#2a0c12'],
-  'accent-secondary-000': ['#cfcadb'], 'accent-secondary-100': ['#b9b4c9'], 'accent-secondary-200': ['#9c96b0'], 'accent-secondary-900': ['#1f1d26'],
-  'accent-pro-000': ['#cfcadb'], 'accent-pro-100': ['#b9b4c9'], 'accent-pro-200': ['#9c96b0'], 'accent-pro-900': ['#1f1d26'],
-  'border-100': ['#cfcfd6'], 'border-200': ['#b9b9c2'], 'border-300': ['#8e8e96'], 'border-400': ['#6c6c74'],
-  'oncolor-100': ['#ffffff'], 'oncolor-200': ['#f4f1ea'], 'oncolor-300': ['#e8e4dc'],
+  'bg-000': ['#141414'], 'bg-100': ['#000000', 0.6], 'bg-200': ['#050505', 0.82], 'bg-300': ['#181818'], 'bg-400': ['#202020'], 'bg-500': ['#2a2a2a'],
+  'text-000': ['#ffffff'], 'text-100': ['#ffffff'], 'text-200': ['#e2e2e2'], 'text-300': ['#bdbdbd'], 'text-400': ['#9a9a9a'], 'text-500': ['#7a7a7a'],
+  'accent-brand': ['#f4f4f4'], 'accent-main-000': ['#ffffff'], 'accent-main-100': ['#e2e2e2'], 'accent-main-200': ['#bdbdbd'], 'accent-main-900': ['#1a1a1a'],
+  'accent-secondary-000': ['#ffffff'], 'accent-secondary-100': ['#d0d0d0'], 'accent-secondary-200': ['#a8a8a8'], 'accent-secondary-900': ['#1a1a1a'],
+  'accent-pro-000': ['#ffffff'], 'accent-pro-100': ['#d0d0d0'], 'accent-pro-200': ['#a8a8a8'], 'accent-pro-900': ['#1a1a1a'],
+  'border-100': ['#e2e2e2'], 'border-200': ['#c4c4c4'], 'border-300': ['#9a9a9a'], 'border-400': ['#707070'],
+  'oncolor-100': ['#000000'], 'oncolor-200': ['#111111'], 'oncolor-300': ['#222222'],
   'danger-000': ['#ff8a9c'], 'danger-100': ['#d94a62'], 'danger-200': ['#b3263d'], 'danger-900': ['#2a0c12'],
 }
 const CDS = {
-  'surface-0': 'rgb(6 6 8 / 0.86)', 'surface-1': 'rgb(8 8 10 / 0.32)', 'surface-2': '#121115', 'surface-3': '#17161a',
-  'page-bg': 'rgb(8 8 10 / 0.35)', 'surface-panel': 'rgb(12 12 15 / 0.96)', 'surface-popover': '#121115', 'surface-primary': '#121115',
-  'bg-neutral': 'rgb(200 200 215 / 0.07)', 'bg-accent': 'rgb(179 38 61 / 0.2)', 'bg-danger': 'rgb(194 58 82 / 0.18)', 'bg-success': 'rgb(120 170 130 / 0.14)', 'bg-warning': 'rgb(210 170 90 / 0.14)',
+  'surface-0': 'rgb(0 0 0 / 0.86)', 'surface-1': 'rgb(0 0 0 / 0.32)', 'surface-2': '#0e0e0e', 'surface-3': '#131313',
+  'page-bg': 'rgb(0 0 0 / 0.35)', 'surface-panel': 'rgb(8 8 8 / 0.96)', 'surface-popover': '#0e0e0e', 'surface-primary': '#0e0e0e',
+  'bg-neutral': 'rgb(255 255 255 / 0.07)', 'bg-accent': 'rgb(255 255 255 / 0.14)', 'bg-danger': 'rgb(194 58 82 / 0.18)', 'bg-success': 'rgb(120 170 130 / 0.14)', 'bg-warning': 'rgb(210 170 90 / 0.14)',
   'text-primary': C.ink, 'text-secondary': C.soft, 'text-muted': C.muted, 'text-accent': C.rose, 'text-danger': '#ff8a9c', 'text-success': '#9fd0a9', 'text-warning': '#e6c47a',
-  'border': 'rgb(200 200 215 / 0.18)', 'border-strong': 'rgb(200 200 215 / 0.32)', 'border-stronger': 'rgb(200 200 215 / 0.5)',
-  'border-accent': '#b3263d', 'border-danger': '#c23a52', 'border-success': '#6fae7d', 'border-warning': '#caa55a',
+  'border': 'rgb(255 255 255 / 0.18)', 'border-strong': 'rgb(255 255 255 / 0.34)', 'border-stronger': 'rgb(255 255 255 / 0.55)',
+  'border-accent': '#f4f4f4', 'border-danger': '#c23a52', 'border-success': '#6fae7d', 'border-warning': '#caa55a',
 }
 const SERIF = `"EB Garamond", "Cormorant Garamond", Garamond, "Times New Roman", serif`
 const GOTHIC = `"UnifrakturMaguntia", "Old English Text MT", "EB Garamond", serif`
@@ -178,7 +179,7 @@ ${bubbleVars(C.cardUser, C.ink)}
     --noct-bot: ${uri(botCard)};
     --noct-ink: ${C.ink};
     --noct-accent: ${C.ink};
-    --noct-link: #dcc3ca;
+    --noct-link: #ffffff;
     --noct-code: ${C.code};
     color-scheme: dark;
   }`
@@ -219,8 +220,8 @@ ${surfaceClasses()}
     inset: 9px;
     z-index: -1;
     pointer-events: none;
-    border: 1px solid rgb(200 200 215 / 0.32);
-    outline: 1px solid rgb(200 200 215 / 0.16);
+    border: 1px solid rgb(255 255 255 / 0.34);
+    outline: 1px solid rgb(255 255 255 / 0.16);
     outline-offset: -6px;
   }
   @media (max-width: 600px) {
@@ -251,7 +252,7 @@ ${messageRules('noct', { userPad: '18px 22px 15px', botPad: '22px 24px 16px', us
     background: ${uri(divider)} center / 240px 16px no-repeat !important;
   }
   :is(${BOT}) pre {
-    border: 1px solid rgb(200 200 215 / 0.2) !important;
+    border: 1px solid rgb(255 255 255 / 0.2) !important;
   }
   :is(${BOT}) blockquote {
     border-left: 2px solid ${C.crimson} !important;
@@ -267,9 +268,9 @@ ${composerBand(C.page)}
   .rounded-3xl { border-radius: 10px !important; }
 
   /* ---------- Details ---------- */
-  ::selection { background: ${C.crimson}; color: #fff; }
-  html { scrollbar-color: #4a4950 transparent; }
-  ${DARK} { scrollbar-color: #4a4950 transparent; }
+  ::selection { background: #ffffff; color: #000; }
+  html { scrollbar-color: #4a4a4a transparent; }
+  ${DARK} { scrollbar-color: #4a4a4a transparent; }
 `
 
 const NOTE = `/*
@@ -290,7 +291,7 @@ const userCss = `/* ==UserStyle==
 @name         Nocturne Gothic for Claude
 @namespace    github.com/lochcompile/claude-atelier-mods
 @version      ${VERSION}
-@description  Gothic theme for claude.ai: black and silver damask, baroque scrollwork, a rosary, roses, a candelabrum, lace and reliquary frames, and blackletter headings.
+@description  Gothic theme for claude.ai in black and white ink: damask, baroque scrollwork, a rosary, roses, a candelabrum, lace and reliquary frames, and blackletter headings.
 @author       lochcompile
 @homepageURL  https://github.com/lochcompile/claude-atelier-mods
 @supportURL   https://github.com/lochcompile/claude-atelier-mods/issues
