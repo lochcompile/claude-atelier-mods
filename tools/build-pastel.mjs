@@ -217,6 +217,14 @@ ${modeBlock(AUTO + ', ' + AUTO + ' *', 'dark').replace(/\n/g, '\n  ')}
     background-color: var(--pastel-code) !important;
   }
 
+  /* ---------- The band under the message box: SITE SELECTORS ----------
+     The composer's outer wrapper (the child of the conversation column that holds the
+     chat input but no messages) gets a solid page colour, so replies don't show through
+     behind the model picker. */
+  *:has([data-testid="user-message"], [data-testid="assistant-message"]) > *:has([data-testid="chat-input"], [data-chat-input-container]):not(:has([data-testid="user-message"], [data-testid="assistant-message"])) {
+    background: linear-gradient(to bottom, transparent, var(--pastel-page) 22px) !important;
+  }
+
   /* ---------- Rounded corners: SITE SELECTORS (Tailwind classes) ---------- */
   .rounded-lg { border-radius: 14px !important; }
   .rounded-xl { border-radius: 18px !important; }
