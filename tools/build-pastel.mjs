@@ -114,10 +114,18 @@ ${FONT_VAR}
     --pastel-accent: ${K[m].accent};
     --pastel-link: ${K[m].link};
     --pastel-code: ${K[m].code};
+    --cds-bg-user-message: ${m === 'light' ? '#fffbfd' : '#4a2442'} !important;
+    --cds-bg-user-message-personal: ${m === 'light' ? '#fffbfd' : '#4a2442'} !important;
+    --cds-text-user-message-personal: ${K[m].ink} !important;
     --pastel-veil: ${K[m].veil};
     --pastel-veil-tall: ${K[m].veilTall};
     color-scheme: ${m};
   }`
+
+// How claude.ai marks messages. The user's: the old test id, or the newer feed bubble, which is
+// painted with bg-[var(--cds-bg-user-message…)]. Claude's: test id, CDS attribute, old classes.
+const USER = '[data-testid="user-message"], [class*="--cds-bg-user-message"]'
+const BOT = '[data-testid="assistant-message"], [data-cds="AssistantMessage"], .font-claude-message, .font-claude-response'
 
 // The look itself, shared by the extension and the userstyle. Fonts come separately.
 const body = `
@@ -177,7 +185,7 @@ ${modeBlock(AUTO + ', ' + AUTO + ' *', 'dark').replace(/\n/g, '\n  ')}
   }
 
   /* ---------- Messages as stitched keys: SITE SELECTORS ---------- */
-  [data-testid="user-message"] {
+  ${USER} {
     border: 2px solid transparent !important;
     border-image: var(--pastel-user) 32 fill / 26px / 0 round !important;
     background: none !important;
@@ -186,12 +194,12 @@ ${modeBlock(AUTO + ', ' + AUTO + ' *', 'dark').replace(/\n/g, '\n  ')}
     filter: drop-shadow(0 3px 6px #d0709a30);
   }
   /* The bubble claude.ai draws around the user's message: the key replaces it. */
-  [class*="bg-"]:has([data-testid="user-message"]):not(:has([data-testid="assistant-message"], .font-claude-response, .font-claude-message)):not(html, body, main) {
+  [class*="bg-"]:has([data-testid="user-message"]):not([class*="--cds-bg-user-message"]):not(:has(${BOT})):not(html, body, main) {
     background: none !important;
     box-shadow: none !important;
     border-color: transparent !important;
   }
-  [data-testid="assistant-message"], .font-claude-message, .font-claude-response {
+  ${BOT} {
     border: 2px solid transparent !important;
     border-image: var(--pastel-bot) 32 fill / 26px / 0 round !important;
     padding: 20px 22px 14px !important;
@@ -199,20 +207,20 @@ ${modeBlock(AUTO + ', ' + AUTO + ' *', 'dark').replace(/\n/g, '\n  ')}
     filter: drop-shadow(0 3px 6px #d0709a26);
   }
   /* Only the outer card when the old and new names are nested. */
-  [data-testid="assistant-message"] :is(.font-claude-message, .font-claude-response) {
+  :is(${BOT}) :is(${BOT}), :is(${USER}) :is(${USER}) {
     border: 0 !important;
     border-image: none !important;
     padding: 0 !important;
     filter: none !important;
   }
-  :is([data-testid="assistant-message"], .font-claude-message, .font-claude-response) :is(h1, h2, h3, h4) {
+  :is(${BOT}) :is(h1, h2, h3, h4) {
     color: var(--pastel-accent) !important;
     font-weight: 800 !important;
   }
-  :is([data-testid="assistant-message"], .font-claude-message, .font-claude-response) a {
+  :is(${BOT}) a {
     color: var(--pastel-link) !important;
   }
-  :is([data-testid="assistant-message"], .font-claude-message, .font-claude-response) pre {
+  :is(${BOT}) pre {
     border-radius: 16px !important;
     background-color: var(--pastel-code) !important;
   }
@@ -221,7 +229,7 @@ ${modeBlock(AUTO + ', ' + AUTO + ' *', 'dark').replace(/\n/g, '\n  ')}
      The composer's outer wrapper (the child of the conversation column that holds the
      chat input but no messages) gets a solid page colour, so replies don't show through
      behind the model picker. */
-  *:has([data-testid="user-message"], [data-testid="assistant-message"]) > *:has([data-testid="chat-input"], [data-chat-input-container]):not(:has([data-testid="user-message"], [data-testid="assistant-message"])) {
+  *:has(${USER}, ${BOT}) > *:has([data-testid="chat-input"], [data-chat-input-container]):not(:has(${USER}, ${BOT})) {
     background: linear-gradient(to bottom, transparent, var(--pastel-page) 22px) !important;
   }
 
