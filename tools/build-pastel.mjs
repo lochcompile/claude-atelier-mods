@@ -58,8 +58,8 @@ const P = {
 }
 const vars = mode => Object.entries(P[mode]).map(([k, [hex, a]]) => `    --${k}: ${hsl(hex, a)} !important;`).join('\n')
 const K = {
-  light: { user: keycap('#ffe3ef', '#e9a3c2', '#fffafc', ORNAMENTS.bowL, '#e0609a'), bot: keycap('#fffafc', '#e9a3c2', '#f2c4d7', ORNAMENTS.heart, '#e0609a'), ink: '#3a2231', accent: '#c2306f', link: '#9a6bd1', code: '#f8dbe8' },
-  dark: { user: keycap('#4a2442', '#d06a9c', '#6e3a62', ORNAMENTS.bowL, '#ec7dad'), bot: keycap('#302234', '#a86a8e', '#52364f', ORNAMENTS.heart, '#ec7dad'), ink: '#fbe9f3', accent: '#f59cc4', link: '#cdb6ff', code: '#46334a' },
+  light: { user: keycap('#fffbfd', '#e9a3c2', '#f6c9dc', ORNAMENTS.bowL, '#e0609a'), bot: keycap('#ffffff', '#d7b8e8', '#e6d6f4', ORNAMENTS.heart, '#e0609a'), ink: '#3a2231', accent: '#c2306f', link: '#9a6bd1', code: '#f8e4ee', veil: 'rgb(253 238 244 / 0.45)', veilTall: 'rgb(253 238 244 / 0.62)' },
+  dark: { user: keycap('#4a2442', '#d06a9c', '#6e3a62', ORNAMENTS.bowL, '#ec7dad'), bot: keycap('#302234', '#a86a8e', '#52364f', ORNAMENTS.heart, '#ec7dad'), ink: '#fbe9f3', accent: '#f59cc4', link: '#cdb6ff', code: '#46334a', veil: 'rgb(30 20 32 / 0.40)', veilTall: 'rgb(30 20 32 / 0.58)' },
 }
 const b64 = f => fs.readFileSync(f).toString('base64')
 const face = (w, f, url) => `@font-face {
@@ -114,6 +114,8 @@ ${FONT_VAR}
     --pastel-accent: ${K[m].accent};
     --pastel-link: ${K[m].link};
     --pastel-code: ${K[m].code};
+    --pastel-veil: ${K[m].veil};
+    --pastel-veil-tall: ${K[m].veilTall};
     color-scheme: ${m};
   }`
 
@@ -154,9 +156,14 @@ ${modeBlock(AUTO + ', ' + AUTO + ' *', 'dark').replace(/\n/g, '\n  ')}
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: var(--pastel-scene);
+    background-image: linear-gradient(var(--pastel-veil), var(--pastel-veil)), var(--pastel-scene);
     background-size: 100% 100%;
     background-repeat: no-repeat;
+  }
+  @media (max-aspect-ratio: 9/10) {
+    body::before {
+      background-image: linear-gradient(var(--pastel-veil-tall), var(--pastel-veil-tall)), var(--pastel-scene);
+    }
   }
 
   /* ---------- Rounded font ---------- */
@@ -178,25 +185,34 @@ ${modeBlock(AUTO + ', ' + AUTO + ' *', 'dark').replace(/\n/g, '\n  ')}
     color: var(--pastel-ink) !important;
     filter: drop-shadow(0 3px 6px #d0709a30);
   }
-  *:has(> [data-testid="user-message"]) {
+  /* The bubble claude.ai draws around the user's message: the key replaces it. */
+  [class*="bg-"]:has([data-testid="user-message"]):not(:has([data-testid="assistant-message"], .font-claude-response, .font-claude-message)):not(html, body, main) {
     background: none !important;
     box-shadow: none !important;
+    border-color: transparent !important;
   }
-  .font-claude-message, .font-claude-response {
+  [data-testid="assistant-message"], .font-claude-message, .font-claude-response {
     border: 2px solid transparent !important;
     border-image: var(--pastel-bot) 32 fill / 26px / 0 round !important;
     padding: 20px 22px 14px !important;
     color: var(--pastel-ink) !important;
     filter: drop-shadow(0 3px 6px #d0709a26);
   }
-  .font-claude-message :is(h1, h2, h3, h4), .font-claude-response :is(h1, h2, h3, h4) {
+  /* Only the outer card when the old and new names are nested. */
+  [data-testid="assistant-message"] :is(.font-claude-message, .font-claude-response) {
+    border: 0 !important;
+    border-image: none !important;
+    padding: 0 !important;
+    filter: none !important;
+  }
+  :is([data-testid="assistant-message"], .font-claude-message, .font-claude-response) :is(h1, h2, h3, h4) {
     color: var(--pastel-accent) !important;
     font-weight: 800 !important;
   }
-  .font-claude-message a, .font-claude-response a {
+  :is([data-testid="assistant-message"], .font-claude-message, .font-claude-response) a {
     color: var(--pastel-link) !important;
   }
-  .font-claude-message pre, .font-claude-response pre {
+  :is([data-testid="assistant-message"], .font-claude-message, .font-claude-response) pre {
     border-radius: 16px !important;
     background-color: var(--pastel-code) !important;
   }
