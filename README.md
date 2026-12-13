@@ -46,6 +46,31 @@ Responda `y` para adicionar a biblioteca e escolha o escopo (o primeiro, *user*,
 claude plugin install pastel-theme --marketplace lochcompile/claude-atelier-mods
 ```
 
+## Android, tablet e navegador (Firefox)
+
+Os apps do Claude para celular ainda não desenham temas de plugins. Para usar o tema no Android, existe uma versão para o **claude.ai no Firefox**, com a mesma conta e as mesmas conversas do app:
+[`userstyles/pastel-theme.user.css`](userstyles/pastel-theme.user.css).
+
+![Prévia no celular, modo claro](docs/firefox-celular-claro.png)
+![Prévia no computador, modo escuro](docs/firefox-desktop-escuro.png)
+
+*Prévias numa página de teste que imita o claude.ai; no site real alguns detalhes podem precisar de ajuste.*
+
+**Instalação no Android (celular ou tablet):**
+
+1. Instale o **Firefox** pela Play Store.
+2. No Firefox, abra o menu **⋮** → **Extensões** → procure **Stylus** → **Adicionar**.
+3. Abra este link no Firefox:
+   `https://raw.githubusercontent.com/lochcompile/claude-atelier-mods/main/userstyles/pastel-theme.user.css`
+   e toque em **Instalar estilo**. Se a tela de instalação não abrir, abra o Stylus pelo menu **⋮** → **Extensões** → **Stylus** → **Gerenciar** → **Importar**, e cole o conteúdo do arquivo.
+4. Abra **claude.ai**, entre na sua conta e use o menu **⋮** → **Adicionar à tela inicial** para ter um ícone como o de um app.
+
+O Stylus verifica atualizações sozinho e baixa as versões novas deste repositório. Para desligar o tema, toque no ícone do Stylus no menu de extensões.
+
+**No computador:** a mesma instalação funciona no Firefox e no Chrome com a extensão Stylus.
+
+**O que a versão do Firefox tem:** a mesma cena de teclado kawaii, mensagens em teclas costuradas, paleta rosa e lilás nos modos claro e escuro e a fonte arredondada **M PLUS Rounded 1c** embutida (licença SIL OFL 1.1, em [`userstyles/OFL-M-PLUS-Rounded-1c.txt`](userstyles/OFL-M-PLUS-Rounded-1c.txt)).
+
 ## Onde os temas aparecem
 
 Os temas são desenhados pelos apps do Claude que suportam temas de plugins: hoje, com certeza, o **app desktop**.
