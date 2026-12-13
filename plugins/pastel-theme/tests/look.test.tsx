@@ -1,5 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
+const RUN = { command: 'pastel-theme', args: '', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 80 } } as const
+
 const drawn = { value: { isDrawn: true, requestId: 'backdrop' } } as const
 
 test('the look is set at session start, and /pastel-theme turns it off and on', async ($, on) => {
@@ -17,11 +19,11 @@ test('the look is set at session start, and /pastel-theme turns it off and on', 
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   expect(sets).toBe(1)
 
-  const off = await $.command.run({ command: 'pastel-theme', args: '' })
+  const off = await $.command.run(RUN)
   expect(clears).toBe(1)
   expect(JSON.stringify(off)).toContain('desligada')
 
-  const back = await $.command.run({ command: 'pastel-theme', args: '' })
+  const back = await $.command.run(RUN)
   expect(sets).toBe(2)
   expect(JSON.stringify(back)).toContain('ligada')
 })
@@ -33,7 +35,7 @@ test('the backdrop draws the pastel scene on desktop and mobile', async $ => {
       component: 'Backdrop',
       requestId: 'backdrop',
       surface,
-      props: { scene: 'nuvem-rosa', plugin: 'pastel-theme', glass: { blur: 22, opacity: 0.55 } },
+      props: { scene: 'kawaii-keyboard', plugin: 'pastel-theme', glass: { blur: 22, opacity: 0.55 } },
     })
     expect(await ui.find({ type: 'Svg' })).toBeTruthy()
     await ui.unmount()

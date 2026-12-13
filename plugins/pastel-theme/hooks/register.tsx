@@ -1,9 +1,10 @@
 import type { EngineInterface, Register, ThemeMessageRule, ThemeSetArgs, ThemeSound } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
+import { BODY, ORNAMENTS, STITCH } from './keycap.js'
 import { SCENE } from './scene.js'
 
-// ʚ♡ɞ Rosinha Fofa: baby pink, lilac and peach, by day and by night.
+// Pastel theme: a kawaii keyboard look in baby pink, lilac and peach, by day and by night.
 const { theme, problems } = makeColors({
   label: 'Rosinha Fofa',
   roles: { accent: '#e0609a', danger: '#d23c5a', success: '#4f9a6b', warning: '#d9853b', pro: '#9a6bd1' },
@@ -34,26 +35,27 @@ const { theme, problems } = makeColors({
   },
 })
 
-// A rounded card, 96 units square, cut in nine so it frames a reply of any size.
-const CARD = 'M24 0H72A24 24 0 0 1 96 24V72A24 24 0 0 1 72 96H24A24 24 0 0 1 0 72V24A24 24 0 0 1 24 0Z'
-// A little heart in the top right corner, and a sparkle in the top left.
-const HEART = 'M82 18C76.5 14.5 74 11.4 74 8.6C74 6.5 75.7 5 77.6 5C79.3 5 80.8 6 82 7.6C83.2 6 84.7 5 86.4 5C88.3 5 90 6.5 90 8.6C90 11.4 87.5 14.5 82 18Z'
-const SPARKLE = 'M14 3Q15.2 10.8 23 12Q15.2 13.2 14 21Q12.8 13.2 5 12Q12.8 10.8 14 3Z'
+type Ink = ThemeMessageRule['color']
 
-const reply = (ornament: string, color: 'fill-accent' | 'fill-pro'): ThemeMessageRule => ({
+// A message drawn as a stitched keycap with a sticker in one corner.
+const keycap = (body: Ink, stitch: Ink, ornament: string, ornamentColor: Ink): ThemeMessageRule => ({
   color: 'text-primary',
-  backgroundColor: 'surface-2',
-  paddingX: 18,
-  paddingTop: 22,
-  paddingBottom: 14,
-  shadow: { y: 3, blur: 12, color: '#e0609a22' },
+  backgroundColor: body,
+  paddingX: 20,
+  paddingTop: 24,
+  paddingBottom: 18,
+  shadow: { y: 4, blur: 14, color: '#d0709a2e' },
   fill: {
     vector: {
       viewBox: 96,
-      slice: 28,
+      slice: 32,
+      repeat: true,
       paths: [
-        { d: CARD, color: 'surface-2' },
-        { d: ornament, color },
+        { d: BODY, color: body },
+        { d: BODY, color: 'border-accent', strokeWidth: 2 },
+        { d: STITCH, color: stitch, strokeWidth: 1.6 },
+        { d: ornament, color: ornamentColor },
+        { d: ornament, color: 'border-accent', strokeWidth: 1.2 },
       ],
     },
   },
@@ -61,29 +63,28 @@ const reply = (ornament: string, color: 'fill-accent' | 'fill-pro'): ThemeMessag
 
 const LOOK: ThemeSetArgs = {
   colors: theme,
-  backdrop: { scene: 'nuvem-rosa', glass: { blur: 22, opacity: 0.55 } },
+  backdrop: { scene: 'kawaii-keyboard', glass: { blur: 18, opacity: 0.5 } },
   style: {
-    Text: { fontFamily: ['sans'], lineHeight: 24 },
-    Heading: { color: 'text-accent', fontWeight: 'bold' },
-    UserMessage: {
-      color: 'text-primary',
-      backgroundColor: 'bg-accent',
-      fill: { gradient: { stops: ['bg-accent', 'bg-pro', 'bg-warning'], angle: 120 } },
-      radius: [26, 26, 8, 26],
-      paddingX: 18,
-      paddingY: 12,
-      borderColor: 'border-accent',
-      borderWidth: 1,
-      shadow: { y: 4, blur: 14, color: '#b996f233' },
-    },
-    AssistantMessage: [reply(HEART, 'fill-accent'), reply(SPARKLE, 'fill-pro')],
+    Text: { fontFamily: ['sans'], fontWeight: 'medium', fontSize: 15, lineHeight: 25, letterSpacing: 0.3 },
+    Heading: { color: 'text-accent', fontWeight: 'bold', letterSpacing: 0.6 },
+    UserMessage: [
+      keycap('bg-accent', 'surface-2', ORNAMENTS.bowL, 'fill-accent'),
+      keycap('bg-pro', 'surface-2', ORNAMENTS.star, 'fill-warning'),
+    ],
+    AssistantMessage: [
+      keycap('surface-2', 'border', ORNAMENTS.heart, 'fill-accent'),
+      keycap('surface-2', 'border', ORNAMENTS.sparkle, 'fill-pro'),
+      keycap('surface-2', 'border', ORNAMENTS.bowR, 'fill-accent'),
+    ],
     ToolUse: {
       color: 'text-secondary',
+      fontFamily: ['sans'],
       backgroundColor: 'surface-1',
-      radius: 18,
+      radius: 16,
       paddingX: 12,
-      paddingY: 4,
-      borderColor: 'border',
+      paddingY: 5,
+      borderColor: 'border-accent',
+      borderWidth: 1,
     },
   },
 }
@@ -157,12 +158,12 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
-    if ((e.surface !== 'desktop' && e.surface !== 'mobile') || e.props.scene !== 'nuvem-rosa') {
+    if ((e.surface !== 'desktop' && e.surface !== 'mobile') || e.props.scene !== 'kawaii-keyboard') {
       return next(e)
     }
 
     const { Svg } = $.ui.resolve(e)
 
-    return <Svg source={SCENE} alt="Nuvens pastel em rosa, lilás e pêssego com coraçõezinhos e estrelinhas flutuando" />
+    return <Svg source={SCENE} alt="Teclado kawaii pastel: xadrez rosa, bolinhas, teclas costuradas com coelhinho, gatinho, corações e estrelas" />
   })
 }
