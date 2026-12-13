@@ -31,6 +31,42 @@
         }
       ],
       "fontLicense": "M PLUS Rounded 1c, SIL Open Font License 1.1 (fonts/OFL.txt)"
+    },
+    {
+      "id": "nocturne-gothic",
+      "name": "Nocturne Gothic",
+      "version": "1.0.0",
+      "author": "lochcompile",
+      "description": {
+        "en": "Black and silver: damask, baroque scrollwork, a rosary, roses, a candelabrum, lace and reliquary frames, and blackletter headings.",
+        "pt_BR": "Preto e prata: adamascado, molduras barrocas, terço, rosas, candelabro, renda e relicários, com títulos em letra gótica."
+      },
+      "colors": [
+        "#08080a",
+        "#bdbdc6",
+        "#ece8e1",
+        "#8e1b2e"
+      ],
+      "css": "theme.css",
+      "preview": "preview.webp",
+      "fonts": [
+        {
+          "family": "EB Garamond",
+          "weight": "500",
+          "file": "fonts/eb-garamond-500.woff2"
+        },
+        {
+          "family": "EB Garamond",
+          "weight": "700",
+          "file": "fonts/eb-garamond-700.woff2"
+        },
+        {
+          "family": "UnifrakturMaguntia",
+          "weight": "400",
+          "file": "fonts/unifrakturmaguntia-400.woff2"
+        }
+      ],
+      "fontLicense": "EB Garamond and UnifrakturMaguntia, SIL Open Font License 1.1 (fonts/)"
     }
   ]
 }
